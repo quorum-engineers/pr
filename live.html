@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://graph.microsoft.com https://login.microsoftonline.com https://*.sharepoint.com https://*.svc.ms; frame-src 'none'; base-uri 'self'">
+<title>Quorum Live projects</title>
+<link rel="stylesheet" href="live.css?v=mx7lfix2">
+</head>
+<body class="view-actions">
+<div id="signin" hidden>
+  <div class="card">
+    <div class="num">Quorum · Live projects</div>
+    <h1>Sign in to see the live projects</h1>
+    <p class="muted">Use your Quorum Microsoft 365 account.</p>
+    <div><button class="btn primary" id="signbtn" type="button">Sign in with Microsoft 365</button></div>
+    <div class="err" id="signerr" role="alert"></div>
+  </div>
+</div>
+<div id="app" hidden>
+<header class="top">
+  <div>
+    <div class="brand">Quorum · Live projects</div>
+    <div class="sub" id="sub">Loading…</div>
+    <nav class="navlinks" aria-label="Dashboard pages"><a href="./">Fee proposals</a><a href="live.html" aria-current="page">Live projects</a><a href="timesheet.html" data-app="2">Timesheet</a><a href="finance.html" data-app="2">Project finance</a><a href="suggestions.html" data-app="3">Suggestions</a></nav>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="row" style="gap:6px"><button class="btn" id="supbtn" type="button" hidden>Suppliers</button><button class="btn" id="refresh" type="button">Refresh</button><button class="btn" id="signout" type="button">Sign out</button></div>
+</header>
+
+<div class="layout">
+  <aside class="plist" aria-label="Live projects">
+    <div class="seg"><a href="#" id="tab-actions">All actions</a><a href="#jobs" id="tab-jobs">Jobs</a></div>
+    <input type="search" id="q" placeholder="Search job no., address, client" aria-label="Search jobs">
+    <div class="filters" id="filters">
+      <button class="chip" type="button" data-f="mine" aria-pressed="true">Mine</button>
+      <button class="chip" type="button" data-f="all" aria-pressed="false">All</button>
+      <button class="chip" type="button" data-f="design" aria-pressed="false">Design</button>
+      <button class="chip" type="button" data-f="report" aria-pressed="false">Reports</button>
+      <button class="chip" type="button" data-f="tw" aria-pressed="false">Temp Works</button>
+    </div>
+    <div class="muted" style="font-size:12px">Layout follows the <b>Project type</b> on the Project List. “Mine”: jobs you direct, and jobs with emails to or from you lately.</div>
+    <div id="list" class="plist" style="position:static"></div>
+  </aside>
+  <div class="main" id="main"><div class="loading">Loading…</div></div>
+</div>
+</div>
+
+<dialog id="dlg"><div class="card" id="dlgbody"></div></dialog>
+
+<script src="config.js?v=mx7lfix2"></script>
+<script src="auth.js?v=mx7lfix2"></script>
+<script src="graph.js?v=mx7lfix2"></script>
+<script src="timesheets-api.js?v=mx7lfix2"></script>
+<script src="finance-api.js?v=mx7lfix2"></script>
+<script src="live-api.js?v=mx7lfix2"></script>
+<script src="live.js?v=mx7lfix2"></script>
+</body>
+</html>

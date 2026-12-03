@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: qpr-file: https://*.sharepoint.com; connect-src 'self' https://graph.microsoft.com https://login.microsoftonline.com https://*.sharepoint.com https://*.svc.ms https://outlook.office.com https://outlook.office365.com; frame-src 'none'; base-uri 'self'">
+<title>Quorum PR Dashboard</title>
+<link rel="stylesheet" href="style.css?v=mx7lfix2">
+<style>
+#signin{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+#signin .card{background:#fff;border:1px solid #D5DBE1;border-radius:12px;padding:32px;max-width:440px;display:flex;flex-direction:column;gap:16px}
+#signin h1{font-size:22px}
+.navlinks{display:flex;gap:6px;margin-top:8px}
+.navlinks{flex-direction:row;flex:none}
+.navlinks a{white-space:nowrap}
+.navlinks a{color:#C5CED8;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid transparent;font-size:13px}
+.navlinks a[aria-current=page]{color:#fff;border-color:#55616D}
+/* The same page runs in a browser (body.web) and inside the desktop app (body.native). */
+body.web .native-only,body.native .web-only{display:none!important}
+.group{display:flex;flex-direction:column;gap:14px}
+</style>
+</head>
+<body class="web">
+<div id="signin" hidden>
+  <div class="card">
+    <div class="num">Quorum · Fee proposals</div>
+    <h1>Sign in to open the PR Dashboard</h1>
+    <p class="muted">Use your Quorum Microsoft 365 account. The dashboard reads the PR folders in OneDrive and can save reply drafts to your mailbox. It cannot send email.</p>
+    <div class="btns"><button class="btn primary" id="signbtn" type="button">Sign in with Microsoft 365</button></div>
+    <div class="err" id="signerr" role="alert"></div>
+  </div>
+</div>
+<div id="app" hidden>
+<header class="top">
+  <div>
+    <div class="brand">Quorum · Fee proposals</div>
+    <div class="sub" id="sub">Reading the PR folders…</div>
+    <nav class="navlinks" aria-label="Dashboard pages"><a href="./" aria-current="page">Fee proposals</a><a href="live.html" data-app="3">Live projects</a><a href="timesheet.html" data-app="2">Timesheet</a><a href="finance.html" data-app="2">Project finance</a><a href="suggestions.html" data-app="3">Suggestions</a></nav>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <a class="btn newpr" id="newprbtn" href="newpr.html" data-app="3" hidden>+ New PR</a>
+    <span class="sub native-only" id="vertxt"></span>
+    <button class="btn upd" id="update" type="button" hidden></button>
+    <button class="btn upd" id="newver" type="button" hidden title="A newer version of the dashboard is out">New version: reload</button>
+    <button class="btn" id="refresh" type="button">Refresh</button>
+    <button class="btn" id="settings" type="button">Account</button>
+  </div>
+</header>
+<div class="wrap">
+  <nav aria-label="Proposals">
+    <div class="tabs" role="group" aria-label="Show">
+      <button class="tab" type="button" data-tab="todo" aria-pressed="true">To do proposals</button>
+      <button class="tab" type="button" data-tab="all" aria-pressed="false">All proposals</button>
+    </div>
+    <div class="leads" id="leads" role="group" aria-label="Show proposals by lead, order and year"></div>
+    <input id="isearch" type="search" placeholder="Search by PR number, address, client or lead" aria-label="Search proposals">
+    <div class="row"><div class="label" id="listlabel">Proposals to issue</div><div class="morehint" id="listhint"></div></div>
+    <div id="list" style="display:flex;flex-direction:column;gap:12px"></div>
+  </nav>
+  <main id="card"><div class="empty">Loading…</div></main>
+</div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Viewer">
+  <div class="ovbar"><div id="ovtitle" style="font-weight:600"></div>
+    <div class="btns"><button class="btn" id="ovzoom" type="button">Actual size</button><button class="btn" id="ovclose" type="button">Close</button></div></div>
+  <div class="ovbody fit" id="ovbody"></div>
+</div>
+<dialog id="dlg">
+  <form method="dialog" style="display:flex;flex-direction:column;gap:14px">
+    <h2 style="font-size:18px" id="dlgtitle">Account</h2>
+    <div class="group native-only">
+      <label for="nm" style="font-weight:500">Your name (shown on approvals)</label>
+      <input id="nm" autocomplete="name">
+    </div>
+    <div style="font-weight:500">Prospects folders read</div>
+    <div class="path" id="roots"></div>
+    <div class="btns native-only"><button class="btn" id="addroot" type="button">Add a Prospects folder…</button></div>
+    <div class="group native-only">
+      <div style="font-weight:500">Email drafts</div>
+      <label class="chk"><input type="radio" name="mailmode" value="auto"> Classic Outlook on this PC; Microsoft 365 if it is not installed</label>
+      <label class="chk"><input type="radio" name="mailmode" value="m365"> Always Microsoft 365 (for the new Outlook)</label>
+    </div>
+    <div class="group web-only">
+      <label for="localroot" style="font-weight:500">Your OneDrive folder on this PC (optional)</label>
+      <input id="localroot" placeholder="C:\Users\you\OneDrive - Quorum Associates" autocomplete="off">
+      <div class="muted">Used only in prompts for Claude desktop, so it can find the PR folder on this computer. Kept in this browser.</div>
+    </div>
+    <div class="btns"><button class="btn" id="msin" type="button">Sign in to Microsoft 365</button><span class="muted" id="mstat" role="status"></span></div>
+    <div class="btns native-only"><button class="btn" id="chk" type="button">Check for updates</button><span class="muted" id="ver" role="status"></span></div>
+    <div class="btns"><button class="btn primary native-only" id="savesettings" value="save">Save</button><button class="btn" value="cancel">Close</button></div>
+  </form>
+</dialog>
+</div>
+<script src="config.js?v=mx7lfix2"></script>
+<script src="rules.js?v=mx7lfix2"></script>
+<script src="auth.js?v=mx7lfix2"></script>
+<script src="graph.js?v=mx7lfix2"></script>
+<script src="api.js?v=mx7lfix2"></script>
+<script src="newpr-api.js?v=mx7lfix2"></script>
+<script src="boot.js?v=mx7lfix2"></script>
+</body>
+</html>

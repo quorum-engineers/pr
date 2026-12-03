@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://graph.microsoft.com https://login.microsoftonline.com https://*.sharepoint.com https://*.azurewebsites.net; frame-src 'none'; base-uri 'self'">
+<title>Quorum Timesheet</title>
+<link rel="stylesheet" href="style.css?v=mx7lfix2">
+<style>
+#signin{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+#signin .card{background:#fff;border:1px solid #D5DBE1;border-radius:12px;padding:32px;max-width:440px;display:flex;flex-direction:column;gap:16px}
+#signin h1{font-size:22px}
+.navlinks{display:flex;gap:6px}
+.navlinks{flex-direction:row;flex:none}
+.navlinks a{white-space:nowrap}
+.navlinks a{color:#C5CED8;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid transparent;font-size:13px}
+.navlinks a[aria-current=page]{color:#fff;border-color:#55616D}
+.tswrap{max-width:1040px;margin:0 auto;padding:24px 32px 64px;display:flex;flex-direction:column;gap:20px}
+.week{display:flex;align-items:center;gap:8px;font-weight:600;color:#fff}
+.week .btn{min-width:36px;justify-content:center;padding:0 10px}
+.tcard{background:#fff;border:1px solid #D5DBE1;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.thead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-start;justify-content:space-between}
+.thead h3{font-size:16px;font-weight:600;display:inline}
+.code{font-weight:600;font-size:12.5px;background:#16202A;color:#fff;border-radius:6px;padding:2px 7px;white-space:nowrap;margin-right:6px}
+.step{display:flex;align-items:center;gap:4px}
+.step input{width:64px;text-align:right;font:inherit;font-weight:600;font-size:16px;border:1px solid #8D99A5;border-radius:8px;min-height:40px;padding:0 8px}
+.step .btn{min-height:40px;min-width:40px;justify-content:center;padding:0}
+.step .u{color:#55616D;font-size:13px;margin-right:4px}
+.split{position:relative;height:40px;margin:2px 4px;touch-action:none;user-select:none;cursor:pointer;border-radius:8px;background:#ECEEF1}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12.5px;overflow:hidden;white-space:nowrap}
+.hd{position:absolute;top:-5px;bottom:-5px;width:22px;margin-left:-11px;display:flex;justify-content:center;cursor:ew-resize;z-index:2}
+.hd::before{content:"";width:6px;border-radius:3px;background:#fff;box-shadow:0 0 0 2px #16202A}
+.hd:hover::before,.hd:focus-visible::before{background:#F2B544}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 12px;font-size:13px}
+.cats span.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.note-in{font:inherit;padding:8px 10px;border:1px solid #B8C2CC;border-radius:8px;width:100%}
+.add{display:flex;flex-direction:column;gap:6px;position:relative}
+.add input{font:inherit;padding:10px 12px;border:1px solid #8D99A5;border-radius:8px;width:100%;background:#fff}
+.results{background:#fff;border:1px solid #D5DBE1;border-radius:8px;overflow:hidden}
+.results button{display:block;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #ECEEF1;padding:9px 12px}
+.results button:first-child{border-top:0}
+.results button:hover,.results button:focus-visible{background:#E3ECF5}
+.scanrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:6px 16px;align-items:start;padding:10px 0;border-top:1px solid #ECEEF1}
+.scanrow select,.scanrow input{font:inherit;padding:8px 10px;border:1px solid #8D99A5;border-radius:8px;width:100%;background:#fff}
+.scanrow .why{font-size:12px;color:#55616D}
+.working{background:#F3F6F9;border:1px solid #D5DCE3;border-radius:8px;padding:10px 12px;margin:8px 0;color:#16202A}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid #C9D1D9;border-top-color:#16202A;border-radius:50%;animation:spin .9s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:4s}}
+@media (max-width:700px){.scanrow{grid-template-columns:1fr}}
+.bar{display:flex;height:16px;border-radius:5px;overflow:hidden;background:#2B3742;min-width:180px;flex:1}
+.bar div{height:100%}
+.disabled .split,.disabled .step,.disabled .note-in{pointer-events:none;opacity:.75}
+table.team td,table.team th{padding:8px 12px}
+.plan{font-size:13px;background:#F4F6F8;border-radius:8px;padding:10px 12px}
+.peoplegrid{display:grid;grid-template-columns:1fr 1.4fr 1fr auto;gap:6px;align-items:center}
+.peoplegrid input{font:inherit;padding:7px 9px;border:1px solid #B8C2CC;border-radius:6px;min-width:0}
+@media (max-width:600px){.tswrap{padding:16px}.peoplegrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="signin" hidden>
+  <div class="card">
+    <div class="num">Quorum · Timesheet</div>
+    <h1>Sign in to fill in your timesheet</h1>
+    <p class="muted">Use your Quorum Microsoft 365 account.</p>
+    <div class="btns"><button class="btn primary" id="signbtn" type="button">Sign in with Microsoft 365</button></div>
+    <div class="err" id="signerr" role="alert"></div>
+  </div>
+</div>
+<div id="app" hidden>
+<header class="top">
+  <div>
+    <div class="brand">Quorum · Timesheet</div>
+    <div class="sub" id="sub">Loading…</div>
+    <nav class="navlinks" aria-label="Dashboard pages" style="margin-top:8px"><a href="./">Fee proposals</a><a href="live.html" data-app="3">Live projects</a><a href="timesheet.html" aria-current="page">Timesheet</a><a href="finance.html" data-app="2">Project finance</a><a href="suggestions.html" data-app="3">Suggestions</a></nav>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <div class="week"><button class="btn" id="prev" type="button" aria-label="Previous week">‹</button><span id="wklabel"></span><button class="btn" id="next" type="button" aria-label="Next week">›</button></div>
+    <button class="btn" id="signout" type="button">Sign out</button>
+  </div>
+</header>
+<div class="tswrap">
+  <div class="note" id="banner" hidden></div>
+  <section id="mine">
+    <div class="row"><h2 class="label">Projects this week</h2><div class="muted" id="saved" role="status"></div></div>
+    <div id="lines" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div class="add">
+      <label for="find" style="font-weight:500">Add a project or other time</label>
+      <input id="find" type="search" placeholder="Type a project number or name, e.g. PM2705 or a street name" autocomplete="off">
+      <div class="results" id="results" hidden></div>
+    </div>
+    <div class="btns">
+      <button class="btn primary" id="submit" type="button">Submit timesheet</button>
+      <button class="btn" id="scanbtn" type="button" title="Reads your own emails, calendar and saved files for this week">Suggest from my week</button>
+      <button class="btn" id="copylast" type="button">Start from last week</button>
+      <button class="btn" id="reopen" type="button" hidden>Reopen to change</button>
+    </div>
+    <div class="tcard" id="scan" hidden></div>
+    <div class="err" id="err" role="alert"></div>
+    <div class="muted">Hours save as you go. Submitting tells the office the week is complete; they then post it to the timesheet spreadsheet.</div>
+  </section>
+  <section id="team" hidden style="border-top:1px solid #D5DBE1;padding-top:24px">
+    <div class="row"><h2 class="label" id="teamlabel">Team</h2>
+      <div class="btns"><button class="btn" id="teamrefresh" type="button">Refresh</button><button class="btn" id="pubprojects" type="button">Update project list</button><button class="btn" id="editpeople" type="button">People</button></div></div>
+    <div class="muted" id="teamnote" role="status"></div>
+    <div class="tbl"><table class="team"><thead><tr><th>Person</th><th>Status</th><th class="r">Hours</th><th></th></tr></thead><tbody id="teamrows"></tbody></table></div>
+    <div id="teamdetail"></div>
+    <div id="peoplebox" hidden class="tcard">
+      <h3 style="font-size:15px">People</h3>
+      <div class="muted">One row per person: their name, their Quorum sign-in address, and the name of their sheet in the timesheet spreadsheet. Saving creates a private folder for each new person and shares it with them alone; no email is sent.</div>
+      <div class="peoplegrid" id="peoplegrid"></div>
+      <div class="btns"><button class="btn" id="addperson" type="button">Add a person</button><button class="btn primary" id="savepeople" type="button">Save people</button></div>
+      <div class="err" id="peopleerr" role="alert"></div>
+    </div>
+  </section>
+</div>
+</div>
+<script src="config.js?v=mx7lfix2"></script>
+<script src="auth.js?v=mx7lfix2"></script>
+<script src="graph.js?v=mx7lfix2"></script>
+<script src="timesheets-api.js?v=mx7lfix2"></script>
+<script src="email-scan.js?v=mx7lfix2"></script>
+<script src="timesheet.js?v=mx7lfix2"></script>
+</body>
+</html>

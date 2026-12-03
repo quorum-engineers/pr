@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://graph.microsoft.com https://login.microsoftonline.com https://*.sharepoint.com https://*.svc.ms; frame-src 'none'; base-uri 'self'">
+<title>Quorum Project Finance</title>
+<link rel="stylesheet" href="style.css?v=mx7lfix2">
+<style>
+#signin{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+#signin .card{background:#fff;border:1px solid #D5DBE1;border-radius:12px;padding:32px;max-width:440px;display:flex;flex-direction:column;gap:16px}
+#signin h1{font-size:22px}
+.navlinks{display:flex;gap:6px;flex-direction:row;flex:none;margin-top:8px}
+.navlinks a{white-space:nowrap;color:#C5CED8;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid transparent;font-size:13px}
+.navlinks a[aria-current=page]{color:#fff;border-color:#55616D}
+#q{font:inherit;padding:9px 12px;border:1px solid #8D99A5;border-radius:8px;width:100%;background:#fff}
+select.sort{font:inherit;padding:6px 10px;border:1px solid #8D99A5;border-radius:8px;background:#fff;min-height:32px}
+.meter{position:relative;height:8px;border-radius:4px;background:#E3E7EB;overflow:visible}
+.meter .sp{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#2a78d6}
+.meter .sp.over{background:#B3261E}
+.meter .iv{position:absolute;top:-3px;bottom:-3px;width:2px;background:#eb6834;margin-left:-1px}
+.money{font-size:13px;color:#3F4A55;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:#F4F6F8;border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.tile .k{font-size:12px;color:#55616D}
+.tile .v{font-size:20px;font-weight:600}
+.tile .d{font-size:12.5px;color:#3F4A55}
+.tile .v .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:2px}
+.chartbox{position:relative}
+.chartbox svg{display:block;width:100%;height:auto;overflow:visible}
+.chartbox text{font-family:'Segoe UI',system-ui,sans-serif}
+.tip{position:absolute;pointer-events:none;background:#16202A;color:#fff;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.45;white-space:nowrap;z-index:3;font-variant-numeric:tabular-nums}
+.tip b{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#3F4A55}
+.legend span.k{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid}
+.legend i.box{width:11px;height:11px;border:0;border-radius:3px}
+.callout{background:#F4F6F8;border-left:4px solid #2a78d6;border-radius:6px;padding:10px 14px}
+.callout.bad{border-left-color:#B3261E}
+.split3{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.split3 table{min-width:0}
+.split3 th,.split3 td{padding:8px 10px}
+.split3 td:first-child{white-space:nowrap}
+#access input:not([type=checkbox]){font:inherit;padding:7px 9px;border:1px solid #B8C2CC;border-radius:6px;width:100%;min-width:120px}
+#access td{vertical-align:middle}
+.prog{background:#F3F6F9;border:1px solid #D5DCE3;border-radius:8px;padding:10px 12px;color:#16202A}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid #C9D1D9;border-top-color:#16202A;border-radius:50%;animation:spin .9s linear infinite;vertical-align:-2px;margin-right:7px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:4s}}
+</style>
+</head>
+<body>
+<div id="signin" hidden>
+  <div class="card">
+    <div class="num">Quorum · Project finance</div>
+    <h1>Sign in to see project finance</h1>
+    <p class="muted">Use your Quorum Microsoft 365 account. You will see the projects you direct and any you have been given.</p>
+    <div class="btns"><button class="btn primary" id="signbtn" type="button">Sign in with Microsoft 365</button></div>
+    <div class="err" id="signerr" role="alert"></div>
+  </div>
+</div>
+<div id="app" hidden>
+<header class="top">
+  <div>
+    <div class="brand">Quorum · Project finance</div>
+    <div class="sub" id="sub">Loading…</div>
+    <nav class="navlinks" aria-label="Dashboard pages"><a href="./">Fee proposals</a><a href="live.html" data-app="3">Live projects</a><a href="timesheet.html" data-app="2">Timesheet</a><a href="finance.html" aria-current="page">Project finance</a><a href="suggestions.html" data-app="3">Suggestions</a></nav>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="tools">
+    <button class="btn" id="accessbtn" type="button" hidden>Access</button>
+    <button class="btn" id="update" type="button" hidden>Update figures</button>
+    <button class="btn" id="signout" type="button">Sign out</button>
+  </div>
+</header>
+<div class="note" id="banner" hidden style="max-width:1440px;margin:16px auto 0"></div>
+<div class="prog" id="prog" hidden style="max-width:1440px;margin:16px auto 0" role="status"></div>
+<section class="tcard" id="ratesbox" hidden style="max-width:1440px;margin:16px auto 0;background:#fff;border:1px solid #D5DBE1;border-radius:12px;padding:20px 24px"></section>
+<section class="tcard" id="access" hidden style="max-width:1440px;margin:16px auto 0;background:#fff;border:1px solid #D5DBE1;border-radius:12px;padding:20px 24px"></section>
+<div class="wrap" id="body" hidden>
+  <nav aria-label="Projects">
+    <div class="tabs" role="group" aria-label="Show">
+      <button class="tab" type="button" data-show="live" aria-pressed="true">Live projects</button>
+      <button class="tab" type="button" data-show="all" aria-pressed="false">All</button>
+    </div>
+    <div class="leads" id="dirs" role="group" aria-label="Show projects by director"></div>
+    <input id="q" type="search" placeholder="Search by number, address or client" aria-label="Search projects">
+    <div class="row"><div><span class="label" id="listlabel">Projects</span> <span class="morehint" id="listhint"></span></div>
+      <label class="muted">Sort <select class="sort" id="sort"><option value="used">Most of the fee used</option><option value="unbilled">Most not yet invoiced</option><option value="spent">Most spent</option><option value="code">Newest number</option></select></label></div>
+    <div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
+  </nav>
+  <main id="card"><div class="empty">Choose a project.</div></main>
+</div>
+</div>
+<script src="config.js?v=mx7lfix2"></script>
+<script src="auth.js?v=mx7lfix2"></script>
+<script src="graph.js?v=mx7lfix2"></script>
+<script src="timesheets-api.js?v=mx7lfix2"></script>
+<script src="finance-api.js?v=mx7lfix2"></script>
+<script src="finance.js?v=mx7lfix2"></script>
+</body>
+</html>
