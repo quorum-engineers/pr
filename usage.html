@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://quorum-dashboard-fn.azurewebsites.net https://graph.microsoft.com https://login.microsoftonline.com https://*.sharepoint.com https://*.svc.ms; frame-src 'none'; base-uri 'self'">
+<title>Quorum Usage</title>
+<link rel="stylesheet" href="style.css?v=my64k2hu">
+<link rel="stylesheet" href="usage.css?v=my64k2hu">
+</head>
+<body>
+<div id="signin" hidden>
+  <div class="card">
+    <div class="num">Quorum · Usage</div>
+    <h1>Sign in to see how the dashboard is used</h1>
+    <p class="muted">Use your Quorum Microsoft 365 account. This page is for Dmitry, Joel and Katie.</p>
+    <div class="btns"><button class="btn primary" id="signbtn" type="button">Sign in with Microsoft 365</button></div>
+    <div class="err" id="signerr" role="alert"></div>
+  </div>
+</div>
+<div id="app" hidden>
+<header class="top">
+  <div>
+    <div class="brand">Quorum · Usage</div>
+    <div class="sub" id="sub" role="status">Loading…</div>
+    <nav class="navlinks" aria-label="Dashboard pages"><a href="./">Fee proposals</a><a href="live.html" data-app="3">Live projects</a><a href="timesheet.html" data-app="2">Timesheet</a><a href="finance.html" data-app="2">Project finance</a><a href="suggestions.html" data-app="3">Suggestions</a><a href="usage.html" data-app="3" aria-current="page">Usage</a></nav>
+  </div>
+  <div class="tools"><button class="btn" id="linkbtn" type="button" disabled>Share link</button><button class="btn" id="sharebtn" type="button" disabled>Summary to share</button><button class="btn" id="refresh" type="button">Refresh</button><button class="btn" id="signout" type="button">Sign out</button></div>
+</header>
+<div class="uwrap">
+  <div class="note" id="banner" role="alert" hidden></div>
+  <section class="tcard" id="link" hidden></section>
+  <section class="tcard" id="share" hidden>
+    <h2>Summary to share</h2>
+    <p class="muted">For people outside Quorum: no names, clients, jobs or fees. Read it through, change what you like, then copy it into an email.</p>
+    <textarea id="sharetext" aria-label="Summary to share"></textarea>
+    <div class="btns"><button class="btn primary" id="copy" type="button">Copy</button><button class="btn" id="closeshare" type="button">Close</button><span class="muted" id="copied" role="status"></span></div>
+  </section>
+  <section class="tcard" id="use" hidden></section>
+  <section class="tcard" id="speed" hidden></section>
+</div>
+</div>
+<script src="config.js?v=my64k2hu"></script>
+<script src="auth.js?v=my64k2hu"></script>
+<script src="graph.js?v=my64k2hu"></script>
+<script src="usage-log.js?v=my64k2hu"></script>
+<script src="timesheets-api.js?v=my64k2hu"></script>
+<script src="usage-api.js?v=my64k2hu"></script>
+<script src="usage-view.js?v=my64k2hu"></script>
+<script src="usage.js?v=my64k2hu"></script>
+</body>
+</html>

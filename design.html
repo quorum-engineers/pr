@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://graph.microsoft.com https://login.microsoftonline.com https://*.sharepoint.com https://*.svc.ms https://*.azurewebsites.net; frame-src 'none'; base-uri 'self'">
+<title>Quorum Design view</title>
+<link rel="stylesheet" href="design.css?v=my64k2hu">
+</head>
+<body>
+<header class="top">
+  <div><div class="brand" id="title">Design view</div><div class="sub" id="sub">Loading…</div></div>
+  <a class="btn" id="back" href="live.html">Live projects</a>
+</header>
+<div id="message" class="message" role="status" hidden></div>
+<div id="view" hidden>
+  <div class="bar" role="toolbar" aria-label="View">
+    <div class="seg" id="modes" role="group" aria-label="Plan or 3D"><button type="button" data-mode="plan">Plan</button><button type="button" data-mode="3d">3D</button><button type="button" data-mode="split" class="wide">Both</button></div>
+    <div class="seg" id="levels" role="group" aria-label="Level"></div>
+    <div class="seg" id="states" role="group" aria-label="Architect's plan"><button type="button" data-state="existing">Existing</button><button type="button" data-state="proposed">Proposed</button><button type="button" data-state="changes">Changes</button></div>
+    <button type="button" class="sbtn" id="markup" aria-pressed="false">Mark up</button>
+    <button type="button" class="sbtn" id="cad">CAD drawing</button>
+    <div class="toggles" id="toggles"></div>
+  </div>
+  <div class="work" id="work">
+    <div class="stages">
+      <section class="stage" id="plan" aria-label="Plan"><div class="cap" id="plancap"></div><div class="zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit">Fit</button></div><div class="marktools" id="marktools" hidden></div></section>
+      <section class="stage" id="three" aria-label="3D"><div class="cap" id="threecap"></div><div class="zoom"><button type="button" data-c="in" aria-label="Zoom in">+</button><button type="button" data-c="out" aria-label="Zoom out">−</button><button type="button" data-c="iso">Reset</button><button type="button" data-c="front">Front</button><button type="button" data-c="top">Top</button></div></section>
+    </div>
+    <aside class="side" id="side">
+      <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="member">Member</button><button type="button" role="tab" data-tab="list">Schedule</button><button type="button" role="tab" data-tab="checks">To check</button><button type="button" role="tab" data-tab="markup" hidden>Proposed changes</button><button type="button" role="tab" data-tab="cad" hidden>CAD</button></div>
+      <div id="panel" class="panel"></div>
+      <div id="calcbar" class="calcbar"></div>
+    </aside>
+  </div>
+</div>
+<script src="config.js?v=my64k2hu"></script>
+<script src="auth.js?v=my64k2hu"></script>
+<script src="graph.js?v=my64k2hu"></script>
+<script src="usage-log.js?v=my64k2hu"></script>
+<script src="design-model.js?v=my64k2hu"></script>
+<script src="design-calc.js?v=my64k2hu"></script>
+<script src="design-cad.js?v=my64k2hu"></script>
+<script src="design-3d.js?v=my64k2hu"></script>
+<script src="design-marks.js?v=my64k2hu"></script>
+<script src="design.js?v=my64k2hu"></script>
+</body>
+</html>

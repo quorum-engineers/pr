@@ -1,0 +1,31 @@
+#signin{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+#signin .card{background:#fff;border:1px solid #D5DBE1;border-radius:12px;padding:32px;max-width:440px;display:flex;flex-direction:column;gap:16px}
+#signin h1{font-size:22px}
+.navlinks{display:flex;flex-wrap:wrap;gap:6px;flex-direction:row;margin-top:8px}
+.navlinks a{white-space:nowrap;color:#C5CED8;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid transparent;font-size:13px}
+.navlinks a[aria-current=page]{color:#fff;border-color:#55616D}
+.uwrap{max-width:1080px;margin:0 auto;padding:24px 32px 40px;display:flex;flex-direction:column;gap:20px}
+.tcard{background:#fff;border:1px solid #D5DBE1;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.tcard h2{font-size:18px}
+.tcard h3{font-size:15px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tile{background:#F4F6F8;border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.tile .k{font-size:12.5px;color:#55616D}
+.tile .v{font-size:24px;font-weight:600}
+.tile .d{font-size:12.5px;color:#3F4A55}
+.chartbox{position:relative}
+.chartbox svg{display:block;width:100%;height:auto;overflow:visible}
+.chartbox text{font-family:'Segoe UI',system-ui,sans-serif}
+.tip{position:absolute;pointer-events:none;background:#16202A;color:#fff;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.45;white-space:nowrap;z-index:3;transform:translate(-50%,-100%)}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+.bar:hover path,.bar:focus path{fill:#1F4E79}
+.bar:focus{outline:none}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#3F4A55}
+.ctl input,.ctl select{font:inherit;padding:8px 10px;border:1px solid #8D99A5;border-radius:8px;background:#fff;min-height:40px}
+#share textarea{font:inherit;font-size:13.5px;padding:12px;border:1px solid #8D99A5;border-radius:8px;width:100%;min-height:320px;resize:vertical}
+td .sub{color:#55616D;font-size:12.5px}
+@media (max-width:600px){.uwrap{padding:16px}}
+.ctl label.tick{flex-direction:row;align-items:center;gap:8px;min-height:40px}
+.ctl label.tick input{min-height:0;width:18px;height:18px}
+#linkurl{font:inherit;font-size:13.5px;flex:1 1 320px;min-width:0;padding:8px 10px;border:1px solid #8D99A5;border-radius:8px;background:#F4F6F8;min-height:40px}
